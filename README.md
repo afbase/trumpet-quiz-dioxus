@@ -2,9 +2,12 @@
 
 Flash cards for B♭ trumpet fingerings, written with [Dioxus](https://dioxuslabs.com/) and compiled to WebAssembly.
 
-A note appears on a treble staff for three seconds. Its name and fingering then appear underneath for three seconds. Then a new note is picked at random, and so on forever.
+A note appears on a treble staff for three seconds. Its name and fingering then appear underneath for three seconds. Then the next note comes up, and so on forever.
 
-The notes and fingerings are those of `trumpet-fingering-chart.webp`: written F♯3 up to C6. Notes with an accidental are shown as a sharp or as a flat at random.
+Buttons at the top of the card pick what to practise:
+
+- **Any note**: a random note from `trumpet-fingering-chart.webp` (written F♯3 up to C6). Notes with an accidental are shown as a sharp or as a flat at random.
+- **Scales**: a circle-of-fifths wheel appears, with the twelve major keys round the outside (each marked with its key signature) and their relative natural minors on the inner ring. Pick a key on the wheel to play its scale note by note, an octave up from the tonic (between C4 and B4) and back down, spelled with the key's own accidentals (so F♯ major has an E♯) and written after the key's signature next to the clef, so the notes themselves carry no accidentals. The key being played is highlighted, with the note count in the middle of the wheel. A second row of buttons chooses what comes after the picked scale: **This key** repeats it, **In order** carries on clockwise round the circle, and **Random** shuffles the keys (each once per round).
 
 ## Layout
 
@@ -12,6 +15,9 @@ The notes and fingerings are those of `trumpet-fingering-chart.webp`: written F�
 src/
 ├─ main.rs     # the app: timing loop, staff drawing, answer panel
 ├─ notes.rs    # note spelling, staff positions and the fingering table (with tests)
+├─ scales.rs   # circle-of-fifths keys and scale spelling (with tests)
+├─ quiz.rs     # which card comes next in each mode (with tests)
+├─ wheel.rs    # the circle-of-fifths picker
 ├─ glyphs.rs   # clef, notehead and accidental outlines
 ├─ style.css   # styles, inlined into the app at compile time
 index.html     # page used by `dx serve` and `dx build`
@@ -21,7 +27,7 @@ index.html     # page used by `dx serve` and `dx build`
 
 ```bash
 dx serve          # dev server with hot reload
-cargo test        # check the fingering table and staff positions
+cargo test        # check the fingering table, staff positions and scales
 dx build --release --platform web
 ```
 

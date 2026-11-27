@@ -14,6 +14,7 @@
 pub const UNITS_PER_STAFF_SPACE: f64 = 250.0;
 
 /// Advance widths in font units, used to centre and space glyphs.
+pub const G_CLEF_WIDTH: f64 = 671.0;
 pub const WHOLE_NOTE_WIDTH: f64 = 422.0;
 pub const SHARP_WIDTH: f64 = 249.0;
 pub const FLAT_WIDTH: f64 = 226.0;

@@ -29,6 +29,136 @@
     box-sizing: border-box;
 }
 
+.tq .tq-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.tq .tq-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: 1px solid var(--tq-ink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.tq .tq-choice {
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    border: 0;
+    border-left: 1px solid var(--tq-ink);
+    background: transparent;
+    color: var(--tq-ink);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.tq .tq-choice:first-child {
+    border-left: 0;
+}
+
+.tq .tq-choice:hover {
+    background: rgba(27, 43, 52, 0.08);
+}
+
+.tq .tq-choice[aria-pressed='true'] {
+    background: var(--tq-ink);
+    color: var(--tq-paper);
+}
+
+.tq .tq-choice:focus-visible {
+    outline: 2px solid var(--tq-accent);
+    outline-offset: -3px;
+}
+
+/* Circle of fifths. The key being played is filled in ink. */
+.tq .tq-wheel {
+    display: block;
+    width: 100%;
+    max-width: 17rem;
+    height: auto;
+    margin: 0 auto 0.5rem;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.tq .tq-wheel-key {
+    cursor: pointer;
+    outline: none;
+}
+
+.tq .tq-wheel-key path {
+    stroke: var(--tq-paper);
+    stroke-width: 1.5;
+    transition: fill 0.15s ease-out;
+}
+
+.tq .tq-wheel-key--major path {
+    fill: #e9e1cf;
+}
+
+.tq .tq-wheel-key--minor path {
+    fill: #f3ede0;
+}
+
+.tq .tq-wheel-key text {
+    fill: var(--tq-ink);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.tq .tq-wheel-key--minor text {
+    font-weight: 500;
+}
+
+.tq .tq-wheel-key .tq-wheel-signature {
+    fill: #5a6670;
+    font-size: 9px;
+    font-weight: 400;
+}
+
+.tq .tq-wheel-key:hover path {
+    fill: #d8cdb4;
+}
+
+.tq .tq-wheel-key:focus-visible path {
+    stroke: var(--tq-accent);
+    stroke-width: 3;
+}
+
+.tq .tq-wheel-key--active path,
+.tq .tq-wheel-key--active:hover path {
+    fill: var(--tq-ink);
+}
+
+.tq .tq-wheel-key--active text,
+.tq .tq-wheel-key--active .tq-wheel-signature {
+    fill: var(--tq-paper);
+}
+
+.tq .tq-wheel-hub {
+    fill: var(--tq-paper);
+    stroke: var(--tq-faint);
+    stroke-width: 1;
+}
+
+.tq .tq-wheel-hub-name {
+    fill: var(--tq-ink);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tq .tq-wheel-hub-step {
+    fill: #5a6670;
+    font-size: 11px;
+}
+
 .tq .tq-staff {
     display: block;
     width: 100%;
